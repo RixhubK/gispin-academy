@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="GISPIN Academy student learning dashboard" />
+    <meta name="theme-color" content="#f5f7fa" />
+    <title>Learning dashboard | GISPIN Academy</title>
+    <link rel="icon" href="assets/gispin-logo.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      body[data-view="resources"] .courses-section,
+      body[data-view="messages"] .courses-section,
+      body[data-view="help"] .courses-section { display: none; }
+      body[data-view="resources"] .right-column,
+      body[data-view="messages"] .right-column,
+      body[data-view="help"] .right-column { display: none; }
+      body[data-view="resources"] .content-grid,
+      body[data-view="messages"] .content-grid,
+      body[data-view="help"] .content-grid { display: grid; }
+      body[data-view="resources"] .content-grid::after,
+      body[data-view="messages"] .content-grid::after,
+      body[data-view="help"] .content-grid::after { min-height: 240px; display: grid; place-items: center; }
+    </style>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#dashboard" aria-label="GISPIN Academy dashboard">
+          <img src="assets/gispin-logo.png" alt="GISPIN" />
+          <span><b>GISPIN</b><small>ACADEMY</small></span>
+        </a>
+        <div class="workspace"><span class="workspace-icon">G</span><span><b>Student workspace</b><small>GISPIN Academy</small></span><span class="chevron">⌄</span></div>
+        <p class="nav-label">LEARNING</p>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a class="nav-item active" href="#dashboard" data-view="dashboard"><span class="nav-icon">⌂</span>Overview</a>
+          <a class="nav-item" href="#my-courses" data-view="courses"><span class="nav-icon">▤</span>My courses <span class="nav-count">4</span></a>
+          <a class="nav-item" href="#calendar" data-view="calendar"><span class="nav-icon">▦</span>Calendar</a>
+          <a class="nav-item" href="#assignments" data-view="assignments"><span class="nav-icon">☑</span>Assignments <span class="nav-count alert-count">2</span></a>
+          <a class="nav-item" href="#resources" data-view="resources"><span class="nav-icon">▧</span>Resources</a>
+        </nav>
+        <p class="nav-label community-label">COMMUNITY</p>
+        <nav class="main-nav" aria-label="Community navigation">
+          <a class="nav-item" href="#messages" data-view="messages"><span class="nav-icon">▱</span>Messages <span class="message-dot"></span></a>
+          <a class="nav-item" href="#help" data-view="help"><span class="nav-icon">ⓘ</span>Help center</a>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="upgrade-card"><div class="upgrade-mark">✳</div><b>Keep exploring</b><p>Your next skill is just one lesson away.</p><a href="#my-courses" data-view="courses">Browse courses <span>→</span></a></div>
+          <button class="profile" id="profile-button"><span class="avatar avatar-photo">AK</span><span class="profile-copy"><b>Amaya Kumari</b><small>GIS learner</small></span><span class="more">···</span></button>
+        </div>
+      </aside>
+
+      <main class="main-area" id="dashboard">
+        <header class="topbar">
+          <button class="icon-button menu-button" id="menu-button" aria-label="Open navigation">☰</button>
+          <div class="breadcrumb">Workspace <span>/</span> <b id="breadcrumb-current">Overview</b></div>
+          <div class="top-actions">
+            <label class="search-box"><span>⌕</span><input id="course-search" type="search" placeholder="Search anything..." aria-label="Search courses and resources" /><kbd>⌘ K</kbd></label>
+            <button class="icon-button notification-button" id="notifications" aria-label="Notifications">♧<i></i></button>
+            <button class="top-avatar" aria-label="Open profile menu">AK</button>
+          </div>
+        </header>
+        <div class="page-content">
+          <section class="welcome-row">
+            <div><p class="date-line" id="today-date">MONDAY, OCTOBER 21, 2024</p><h1 id="page-title">Good morning, Amaya <span class="wave">✦</span></h1><p class="welcome-subtitle" id="page-subtitle">Ready to make something meaningful with maps?</p></div>
+            <button class="primary-button" id="explore-button"><span>＋</span> Explore courses</button>
+          </section>
+
+          <section class="hero-card" aria-label="Learning progress">
+            <div class="hero-copy"><span class="hero-eyebrow"><span class="sparkle">✦</span> YOUR LEARNING JOURNEY</span><h2>Every layer tells<br />a <em>story.</em></h2><p>You’re building skills that help people see the world differently. Keep your momentum going.</p><button class="hero-button" id="continue-learning">Continue learning <span>→</span></button></div>
+            <div class="hero-visual" aria-hidden="true"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="hero-contours"></div><div class="hero-pin">⌖</div><div class="hero-coordinate">6°55' N&nbsp; 79°51' E</div><div class="hero-progress"><span class="progress-ring">72<small>%</small></span><span><b>Course progress</b><small>Keep it up!</small></span></div><div class="hero-stamp">GIS<br />PIN</div></div>
+          </section>
+
+          <section class="stats-grid" aria-label="Your learning statistics">
+            <article class="stat-card"><span class="stat-icon blue-icon">▤</span><div class="stat-label">Enrolled courses</div><div class="stat-value">04 <small><span class="trend-up">↗</span> Active</small></div><div class="stat-foot">Across 3 learning paths</div></article>
+            <article class="stat-card"><span class="stat-icon green-icon">✓</span><div class="stat-label">Lessons completed</div><div class="stat-value">28 <small class="trend-text">+4 this week</small></div><div class="mini-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+            <article class="stat-card"><span class="stat-icon orange-icon">◷</span><div class="stat-label">Learning hours</div><div class="stat-value">36.5 <small>hrs</small></div><div class="stat-foot">You’re in the top 20% this month</div></article>
+            <article class="stat-card"><span class="stat-icon purple-icon">♙</span><div class="stat-label">Learning streak</div><div class="stat-value">08 <small>days</small></div><div class="streak-dots"><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i class="today">•</i><small>Best: 14 days</small></div></article>
+          </section>
+
+          <section class="content-grid">
+            <div class="courses-section" id="my-courses">
+              <div class="section-heading"><div><p class="section-kicker">PICK UP WHERE YOU LEFT OFF</p><h2>My courses <span class="course-total">4</span></h2></div><a class="view-all" href="#my-courses" data-view="courses">View all courses <span>→</span></a></div>
+              <div class="course-list" id="course-list">
+                <article class="course-card" data-search="qgis essentials geographic information systems mapping"><div class="course-cover cover-qgis"><span class="cover-tag">GIS FOUNDATIONS</span><div class="cover-art map-art-one"><i></i><i></i><i></i><b>⌖</b></div><span class="cover-course-code">01 / QGIS</span></div><div class="course-info"><div class="course-topline"><span class="course-category">QGIS · BEGINNER</span><span class="course-menu">···</span></div><h3>QGIS Essentials: From Zero to Map</h3><div class="instructor"><span class="instructor-avatar avatar-a">DS</span><span>Dr. Dilan Senanayake</span><span class="course-rating">★ 4.9</span></div><div class="course-progress-line"><span><b>68%</b> complete</span><span>12 / 18 lessons</span></div><div class="progress-track"><i style="width:68%"></i></div><button class="course-action" data-course="QGIS Essentials: From Zero to Map">Continue course <span>→</span></button></div></article>
+                <article class="course-card" data-search="remote sensing earth observation satellite imagery"><div class="course-cover cover-sensing"><span class="cover-tag">EARTH OBSERVATION</span><div class="satellite-art"><div class="satellite-body">✣</div><div class="solar solar-left"></div><div class="solar solar-right"></div><div class="orbit"></div></div><span class="cover-course-code">02 / RS</span></div><div class="course-info"><div class="course-topline"><span class="course-category">REMOTE SENSING · INTERMEDIATE</span><span class="course-menu">···</span></div><h3>Remote Sensing &amp; Earth Observation</h3><div class="instructor"><span class="instructor-avatar avatar-b">MP</span><span>Ms. Maya Perera</span><span class="course-rating">★ 4.8</span></div><div class="course-progress-line"><span><b>42%</b> complete</span><span>8 / 19 lessons</span></div><div class="progress-track"><i class="progress-green" style="width:42%"></i></div><button class="course-action" data-course="Remote Sensing & Earth Observation">Continue course <span>→</span></button></div></article>
+                <article class="course-card" data-search="spatial analysis python geospatial data"><div class="course-cover cover-spatial"><span class="cover-tag">SPATIAL THINKING</span><div class="spatial-art"><i></i><i></i><i></i><i></i><b>+</b></div><span class="cover-course-code">03 / SA</span></div><div class="course-info"><div class="course-topline"><span class="course-category">SPATIAL ANALYSIS · ADVANCED</span><span class="course-menu">···</span></div><h3>Spatial Analysis with Python</h3><div class="instructor"><span class="instructor-avatar avatar-c">RK</span><span>Ruwan Karunaratne</span><span class="course-rating">★ 4.9</span></div><div class="course-progress-line"><span><b>25%</b> complete</span><span>5 / 20 lessons</span></div><div class="progress-track"><i class="progress-purple" style="width:25%"></i></div><button class="course-action" data-course="Spatial Analysis with Python">Continue course <span>→</span></button></div></article>
+              </div>
+              <div class="empty-state" id="empty-state" hidden>No courses match that search. Try another keyword.</div>
+            </div>
+            <aside class="right-column">
+              <section class="panel due-panel" id="assignments"><div class="panel-heading"><div><p class="section-kicker">STAY ON TRACK</p><h2>Upcoming tasks</h2></div><button class="more-button" aria-label="More task options">···</button></div><div class="task-list"><article class="task"><span class="task-type task-blue">▧</span><div class="task-copy"><b>Map your neighbourhood</b><small>QGIS Essentials · Project</small><span class="due-date"><i></i> Due tomorrow, 11:59 PM</span></div><span class="task-arrow">↗</span></article><article class="task"><span class="task-type task-orange">◉</span><div class="task-copy"><b>Land cover classification</b><small>Remote Sensing · Assignment</small><span class="due-date soon"><i></i> Due Oct 24, 11:59 PM</span></div><span class="task-arrow">↗</span></article><article class="task"><span class="task-type task-purple">▤</span><div class="task-copy"><b>Coordinate systems quiz</b><small>QGIS Essentials · Quiz</small><span class="due-date"><i></i> Due Oct 28, 11:59 PM</span></div><span class="task-arrow">↗</span></article></div><a class="panel-link" href="#assignments" data-view="assignments">See all assignments <span>→</span></a></section>
+              <section class="panel schedule-panel" id="calendar"><div class="panel-heading"><div><p class="section-kicker">YOUR WEEK AT A GLANCE</p><h2>Upcoming sessions</h2></div><button class="calendar-button" id="calendar-button" aria-label="Open calendar">▦</button></div><div class="session"><div class="session-date"><b>22</b><small>OCT</small></div><div class="session-detail"><b>Live Q&amp;A: Map projections</b><small>with Dr. Dilan Senanayake</small><span>◷ &nbsp;Tomorrow · 6:00 PM</span></div><button class="session-arrow" aria-label="Session details">→</button></div><div class="session"><div class="session-date date-green"><b>25</b><small>OCT</small></div><div class="session-detail"><b>Satellite data workshop</b><small>with Ms. Maya Perera</small><span>◷ &nbsp;Friday · 4:30 PM</span></div><button class="session-arrow" aria-label="Session details">→</button></div><a class="panel-link" href="#calendar" data-view="calendar">Open calendar <span>→</span></a></section>
+              <section class="mentor-card"><div class="mentor-top"><span class="mentor-avatar">DS</span><span class="online-status"></span><span class="mentor-label">YOUR MENTOR</span><span class="mentor-stars">✳ ✳ ✳</span></div><h3>Learn together,<br />go further.</h3><p>Have a question? Your academy mentors are here to help.</p><button id="message-mentor">Message your mentor <span>→</span></button><div class="mentor-decoration">⌖</div></section>
+            </aside>
+          </section>
+          <footer class="footer"><span>© 2024 GISPIN Geospatial Solutions Academy</span><span><a href="#help" data-view="help">Help</a><a href="#resources" data-view="resources">Student handbook</a><span class="footer-status"><i></i> All systems operational</span></span></footer>
+        </div>
+      </main>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      <div class="overlay" id="overlay"></div>
+    </div>
+  </body>
+</html>
